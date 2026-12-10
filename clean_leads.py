@@ -8,7 +8,7 @@ def clean_csv(src: Path, dst: Path) -> None:
     rows_in = duplicates = invalid = 0
     kept = []
 
-    with src.open(newline="", encoding="utf-8") as f:
+    with src.open(newline="", encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             rows_in += 1
             name = " ".join((row.get("name") or "").split())
@@ -22,7 +22,7 @@ def clean_csv(src: Path, dst: Path) -> None:
             seen.add(email)
             kept.append({"name": name, "email": email})
 
-    with dst.open("w", newline="", encoding="utf-8") as f:
+    with dst.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.DictWriter(f, fieldnames=["name", "email"])
         writer.writeheader()
         writer.writerows(kept)
